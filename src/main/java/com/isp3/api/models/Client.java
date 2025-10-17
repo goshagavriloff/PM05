@@ -2,8 +2,10 @@ package com.isp3.api.models;
 
 import jakarta.persistence.*;
 
+import java.util.List;
+
 @Entity
-@Table(name = "products")
+@Table(name = "clients")
 public class Client {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -11,6 +13,8 @@ public class Client {
     private String name;
     private String email;
     private String phone;
+    @OneToMany(mappedBy = "author")
+    private List<Todos> todos;
 
     public int getId() {
         return id;
@@ -42,5 +46,13 @@ public class Client {
 
     public void setPhone(String phone) {
         this.phone = phone;
+    }
+
+    public void setTodos(List<Todos> todos) {
+        this.todos = todos;
+    }
+
+    public List<Todos> getTodos() {
+        return todos;
     }
 }
